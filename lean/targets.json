@@ -24,6 +24,30 @@
           "value": "该断言询问 Gy 给出的逐系数强对数凹条件是否足以保证基本对称多项式三重积差的每个系数均非负。"
         }
       },
+      "review": {
+        "boundary_cases": "The displayed inequalities permit all equalities in the index chain. At equal adjacent indices one elementary degree may be zero. A prefix of length zero is empty, degree zero gives one, and coefficients above the polynomial degree vanish.",
+        "correspondence": {
+          "conclusion": "Every coefficient in the elementary triple product difference displayed first in Conjecture 5.1 is asserted to be nonnegative. The six degrees and prefixes retain the source order and subtraction direction.",
+          "correspondence": "Mathlib evaluates its elementary symmetric polynomial of the chosen degree on the first entries of the sequence. Polynomial coefficient comparisons implement the source order, and the final universal comparison implements membership in the set of polynomials with nonnegative coefficients.",
+          "definitions": "Section 3 defines elementary symmetric values by summing over strictly increasing choices of indices, with degree zero equal to one. Section 5 defines polynomial order by the nonnegativity of each coefficient of the greater polynomial minus the lesser one.",
+          "hypotheses": "The input ranges over real polynomials and the three positive integer indices occur in increasing weak order. The strong input comparison is required at every allowed pair and every coefficient, including the predecessor at index zero.",
+          "reviewer": "site-review-OLtCKJr693MZ8sHgEMwzQ9Yk4rNNwXRprfJ8BezOHmc",
+          "scope": "The source scope is the elementary assertion under the explicit polynomial premise on page 15. The complete homogeneous assertion and the question on adjacent coefficient log-concavity have independent locations in the article.",
+          "source_statement": "René Gy states the elementary and complete homogeneous assertions separately in Conjecture 5.1 on printed page 15 of the published journal version. This target is the first assertion."
+        },
+        "dependencies": "The target imports Mathlib for real polynomials, finite indexing, elementary symmetric polynomials, evaluation, and coefficients. Its statement stands on the published definitions and uses no external settlement declaration.",
+        "domains": "The sequence takes values in real univariate polynomials. Naturals represent the guarded nonnegative indices and coefficient degrees. The finite type has exactly the size specified by each source prefix.",
+        "evidence": {
+          "audit_sha256": "19a917fa5a723664f7cf077209ca9cee90e7ae7b3afd09f57685f712665d2469",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c27e43a57b638780e43c6628fb0c0b3f7c2adaf42ed06a453b97a183242e76d3"
+        },
+        "nonvacuity": "The constant sequence with every entry the polynomial one meets every input comparison, and the triple with all indices equal to one is admissible.",
+        "preparer": "site-publication-3641297270c53a9fbe8b04452ea35f20f8d0f968",
+        "reviewer": "site-review-OLtCKJr693MZ8sHgEMwzQ9Yk4rNNwXRprfJ8BezOHmc",
+        "source_sha256": "2ee7557d6fa3cc44b5df952504bb025992507f7e7ff67e550fb6fb820243f9df",
+        "target_digest": "5b777914c11164af486bcae828b9ce38d3a525fe5bb462ee2550af17a78d47f0"
+      },
       "source": {
         "authors": [
           "René Gy"
@@ -34,7 +58,7 @@
         "revision": "3641297270c53a9fbe8b04452ea35f20f8d0f968",
         "sha256": "2ee7557d6fa3cc44b5df952504bb025992507f7e7ff67e550fb6fb820243f9df"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5b777914c11164af486bcae828b9ce38d3a525fe5bb462ee2550af17a78d47f0"
     }
   }
