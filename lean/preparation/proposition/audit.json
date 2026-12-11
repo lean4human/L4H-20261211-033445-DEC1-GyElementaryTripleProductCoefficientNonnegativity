@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty prefix has no input variables. Degree zero yields one even for the empty prefix, and a positive degree larger than the prefix length yields zero.",
+      "clause": "elementary-prefix",
+      "conclusion": "Evaluating the elementary symmetric polynomial substitutes the indicated sequence entries into each monomial and yields exactly the real univariate polynomial specified in the manuscript.",
+      "definitions": "The finite index starts at zero, and adding one selects the inputs from the first through the last term of the prefix. The elementary symmetric polynomial sums squarefree monomials of the chosen degree.",
+      "dependencies": "The definition uses the elementary symmetric construction and evaluation from Mathlib. The generating function in Gy’s equation 3.2 also identifies the product as taken over the selected entries.",
+      "hypotheses": "The prefix definition accepts any real polynomial sequence. The strong coefficientwise comparison is imposed later on the sequence as a hypothesis of the full target.",
+      "nonvacuity": "A prefix of length one evaluated at degree one returns the first input polynomial. This checks the shift from the finite index to the source indexing.",
+      "quantifiers": "The prefix length and degree are nonnegative integers represented as naturals. The finite index ranges over exactly the specified number of inputs.",
+      "scope_and_credit": "Gy recalls the standard elementary symmetric definition in Section 3. This clause sets up the elementary part of Gy’s own conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All three guarded integer indices are positive, so the natural number representation loses no instance. Every index subtraction in the formula agrees with ordinary integer subtraction under those guards.",
+      "clause": "domains-and-index-chain",
+      "conclusion": "The asserted coefficient property is required for each admissible triple whenever the sequence meets the strong comparison, matching the universal reading of the conjecture.",
+      "definitions": "The coefficient ring is the real numbers and the input values are univariate polynomials. The manuscript names the polynomial variable and uses integer indices restricted by the displayed bounds.",
+      "dependencies": "The domain and its bounds use only natural numbers and real polynomials from Mathlib. The source integer bounds supply the correspondence with the Lean guards.",
+      "hypotheses": "The input sequence is subject to the displayed strong comparison. The three subsequent guards encode precisely the two weak inequalities and the positive lower bound on the smallest index.",
+      "nonvacuity": "The sequence of constant one polynomials and the triple with all three indices one satisfy the hypotheses, and strict inequalities between the three indices are also allowed.",
+      "quantifiers": "The proposition ranges over every sequence and every triple of natural numbers with the smallest index at least one and with the two weak inequalities in the source order.",
+      "scope_and_credit": "The index chain and the real polynomial domain are stated in the opening sentence of Conjecture 5.1 on Gy’s printed page 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower source bound admits the predecessor at index zero. Equal indices and the constant coefficient are retained. Only variables starting at index one enter the symmetric prefixes.",
+      "clause": "coefficient-order-and-strong-premise",
+      "conclusion": "Nonnegativity of every coefficient of that subtraction is precisely the coefficientwise comparison assumed before the elementary conclusion.",
+      "definitions": "The source defines the coefficientwise order through the greater polynomial minus the lesser one. Shifting the source left index down by one places its predecessor at the first Lean index.",
+      "dependencies": "The hypothesis uses polynomial multiplication, subtraction, and coefficient extraction in Mathlib. Its order and the predecessor bound are specified by the paragraph preceding Conjecture 5.1.",
+      "hypotheses": "The Lean subtraction is the product of the shifted first entry and the unshifted second entry minus the product of the first entry and the shifted second entry. This is the strong input comparison in the source direction.",
+      "nonvacuity": "If every input is the polynomial one, each compared product difference is zero and all coefficient comparisons hold at every permitted pair.",
+      "quantifiers": "Every nonnegative pair with the first index at most the second is tested, and every natural coefficient degree is tested for each pair.",
+      "scope_and_credit": "This follows Gy’s explicit comparison for sequences of real polynomials on page 15. Separate coefficientwise nonnegativity of each input is absent from the displayed premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the first two prefix parameters agree, the first degree is zero. When the middle and smallest indices agree, the middle degree is zero. A shortened prefix of length zero is evaluated by the same definition.",
+      "clause": "elementary-difference",
+      "conclusion": "The first elementary product is the minuend and the second is the subtrahend, keeping all six degree and prefix pairings from Gy’s first display.",
+      "definitions": "The first product uses prefix lengths n, p, and n minus one. The second uses n minus one, p minus one, and n. Both products use degrees n minus p, p minus j, and n minus j in that order.",
+      "dependencies": "Each factor is the elementary prefix evaluation from the first clause. Multiplication and subtraction take place in the same real polynomial ring as the input terms.",
+      "hypotheses": "The index chain ensures the lengths and degrees used in the difference are nonnegative. The strong input comparison is the premise for the stated sign of the coefficients.",
+      "nonvacuity": "The triple given by three, two, and one is allowed and has degrees one, one, and two, so the expression includes genuine positive-degree factors.",
+      "quantifiers": "The difference is formed for each sequence and each guarded triple before the target quantifies over the degree of the output coefficient.",
+      "scope_and_credit": "The six-factor difference is the first displayed polynomial in Gy’s Conjecture 5.1 on page 15. The second display defines the complete homogeneous counterpart.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is tested and the condition includes equality. Coefficients above the polynomial degree are zero by the usual coefficient convention.",
+      "clause": "coefficient-nonnegativity",
+      "conclusion": "Every coefficient of the elementary difference is asserted to be at least zero. The Lean comparison and the source membership in the nonnegative coefficient cone have the same direction.",
+      "definitions": "The coefficient operator extracts the scalar multiplying the specified power of the polynomial variable. Gy’s nonnegative coefficient cone is characterized by the sign of every such scalar.",
+      "dependencies": "The conclusion uses Mathlib coefficient extraction and the real order. Its input is the exact elementary difference covered by the previous clause.",
+      "hypotheses": "The concluding quantifier follows the strong input comparison and the three index guards already in scope. It introduces no extra restriction on the coefficient degree.",
+      "nonvacuity": "The allowed triple with all indices one gives a zero difference and hence has all coefficients nonnegative for an admitted constant sequence.",
+      "quantifiers": "The conclusion covers every natural coefficient degree for the polynomial determined by each admitted sequence and triple.",
+      "scope_and_credit": "Gy poses this coefficient sign assertion on page 15. The adjacent determinant condition on page 16 is a separately worded question with a different conclusion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c27e43a57b638780e43c6628fb0c0b3f7c2adaf42ed06a453b97a183242e76d3",
+  "repository": "lean4human/L4H-20261211-033445-DEC1-GyElementaryTripleProductCoefficientNonnegativity",
+  "reviewer_operation": "site-review-OLtCKJr693MZ8sHgEMwzQ9Yk4rNNwXRprfJ8BezOHmc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first assertion of Conjecture 5.1 is complete in the opening hypothesis and first display on printed page 15. The immediately preceding paragraph gives both the coefficientwise order and strong comparison. The prefix and elementary convention come from Section 3 on page 5, with equation 3.2 corroborating the selected-index product. The frozen clauses cover these definitions, the real polynomial domain, every index bound, the input comparison including the predecessor, the six signed factors, and the universal output coefficient condition. The second display and the subsequent page 16 question are independently stated.",
+  "source_digest": "2ee7557d6fa3cc44b5df952504bb025992507f7e7ff67e550fb6fb820243f9df",
+  "target_id": "proposition"
+}

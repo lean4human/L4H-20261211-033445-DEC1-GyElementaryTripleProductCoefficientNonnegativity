@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $m\\ge 0$, let $X_m=(x_1,\\ldots,x_m)$ be the prefix of length $m$, with $X_0$ empty. The elementary symmetric polynomials are given by\n\n$$e_0(X_m)=1,\\qquad e_d(X_m)=\\sum_{1\\le i_1<\\cdots<i_d\\le m}\\prod_{s=1}^{d}x_{i_s}\\quad(d\\ge 1).$$",
+      "id": "elementary-prefix",
+      "lean_fragment": "  let elementary (x : ℕ → Polynomial ℝ) (m d : ℕ) : Polynomial ℝ :=\n    MvPolynomial.eval (fun i : Fin m => x (i.val + 1))\n      (MvPolynomial.esymm (Fin m) (Polynomial ℝ) d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(x_k(q))_{k\\ge 0}$ be a sequence in $\\mathbb{R}[q]$, and let $n,p,j$ be integers with $1\\le j\\le p\\le n$. For polynomials $f,g\\in\\mathbb{R}[q]$, write $f\\le_q g$ if every coefficient of $g-f$ is nonnegative. Assume the sequence is strongly $q$-log-concave in the sense that",
+      "id": "domains-and-index-chain",
+      "lean_fragment": "  ∀ x : ℕ → Polynomial ℝ,\n    (∀ i r : ℕ, i ≤ r → ∀ k : ℕ,\n      0 ≤ (x (i + 1) * x r - x i * x (r + 1)).coeff k) →\n    ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(x_k(q))_{k\\ge 0}$ be a sequence in $\\mathbb{R}[q]$, and let $n,p,j$ be integers with $1\\le j\\le p\\le n$. For polynomials $f,g\\in\\mathbb{R}[q]$, write $f\\le_q g$ if every coefficient of $g-f$ is nonnegative. Assume the sequence is strongly $q$-log-concave in the sense that\n\n$$x_{i+1}x_r\\ge_q x_i x_{r+1}\\qquad(0\\le i\\le r).$$",
+      "id": "coefficient-order-and-strong-premise",
+      "lean_fragment": "    (∀ i r : ℕ, i ≤ r → ∀ k : ℕ,\n      0 ≤ (x (i + 1) * x r - x i * x (r + 1)).coeff k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every sequence and every triple of indices satisfying the assumptions, every coefficient of the following polynomial is nonnegative.\n\n$$\\begin{aligned}\nE_x^{n,p,j}(q)={}&e_{n-p}(X_n)e_{p-j}(X_p)e_{n-j}(X_{n-1})\\\\\n&-e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})e_{n-j}(X_n).\n\\end{aligned}$$",
+      "id": "elementary-difference",
+      "lean_fragment": "      let difference : Polynomial ℝ :=\n        elementary x n (n - p) * elementary x p (p - j) *\n          elementary x (n - 1) (n - j) -\n        elementary x (n - 1) (n - p) * elementary x (p - 1) (p - j) *",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus $[q^k]E_x^{n,p,j}(q)\\ge 0$ for every integer $k\\ge 0$.",
+      "id": "coefficient-nonnegativity",
+      "lean_fragment": "          elementary x n (n - j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3641297270c53a9fbe8b04452ea35f20f8d0f968",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target evaluates elementary symmetric polynomials on finite prefixes, expresses the input comparisons through individual coefficients, and states the elementary assertion with explicit index bounds.",
+      "credit": "René Gy formulated the elementary assertion as the first part of Conjecture 5.1 in the published 2026 article. The Lean target formalizes that assertion.",
+      "motivation": "René Gy asks whether strong coefficientwise log-concavity of a sequence of real polynomials forces every coefficient in a difference of two triple products of elementary symmetric values to be nonnegative.",
+      "statement": "For each integer $m\\ge 0$, let $X_m=(x_1,\\ldots,x_m)$ be the prefix of length $m$, with $X_0$ empty. The elementary symmetric polynomials are given by\n\n$$e_0(X_m)=1,\\qquad e_d(X_m)=\\sum_{1\\le i_1<\\cdots<i_d\\le m}\\prod_{s=1}^{d}x_{i_s}\\quad(d\\ge 1).$$\n\nFor every sequence and every triple of indices satisfying the assumptions, every coefficient of the following polynomial is nonnegative.\n\n$$\\begin{aligned}\nE_x^{n,p,j}(q)={}&e_{n-p}(X_n)e_{p-j}(X_p)e_{n-j}(X_{n-1})\\\\\n&-e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})e_{n-j}(X_n).\n\\end{aligned}$$\n\nThus $[q^k]E_x^{n,p,j}(q)\\ge 0$ for every integer $k\\ge 0$.",
+      "title": "Gy’s Conjecture 5.1 on coefficient nonnegativity of the elementary symmetric triple-product difference"
+    },
+    "zh": {
+      "contribution": "Lean 目标在有限前缀上对基本对称多项式求值，按各次系数表达输入比较，并明确给出猜想第一项的指标范围和输出系数条件。",
+      "credit": "原始提问由 René Gy 在 2026 年发表的论文中提出，位置为猜想 5.1 的第一项。Lean 目标形式化的是该项断言。",
+      "motivation": "René Gy 询问实系数多项式序列的逐系数强对数凹性，是否能保证两项基本对称多项式三重积之差的每个系数均非负。",
+      "statement": "对每个整数 $m\\ge 0$，设 $X_m=(x_1,\\ldots,x_m)$ 为长度为 $m$ 的前缀，其中 $X_0$ 为空。基本对称多项式定义为\n\n$$e_0(X_m)=1,\\qquad e_d(X_m)=\\sum_{1\\le i_1<\\cdots<i_d\\le m}\\prod_{s=1}^{d}x_{i_s}\\quad(d\\ge 1).$$\n\n对满足假设的每个序列和每组指标，下列多项式的每个系数均非负。\n\n$$\\begin{aligned}\nE_x^{n,p,j}(q)={}&e_{n-p}(X_n)e_{p-j}(X_p)e_{n-j}(X_{n-1})\\\\\n&-e_{n-p}(X_{n-1})e_{p-j}(X_{p-1})e_{n-j}(X_n).\n\\end{aligned}$$\n\n即对每个整数 $k\\ge 0$，都有 $[q^k]E_x^{n,p,j}(q)\\ge 0$。",
+      "title": "Gy 猜想 5.1 中基本对称多项式三重积差的系数非负性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-033445-DEC1-GyElementaryTripleProductCoefficientNonnegativity",
+  "review_scope": {
+    "boundary_cases": "The displayed inequalities permit all equalities in the index chain. At equal adjacent indices one elementary degree may be zero. A prefix of length zero is empty, degree zero gives one, and coefficients above the polynomial degree vanish.",
+    "correspondence": {
+      "conclusion": "Every coefficient in the elementary triple product difference displayed first in Conjecture 5.1 is asserted to be nonnegative. The six degrees and prefixes retain the source order and subtraction direction.",
+      "correspondence": "Mathlib evaluates its elementary symmetric polynomial of the chosen degree on the first entries of the sequence. Polynomial coefficient comparisons implement the source order, and the final universal comparison implements membership in the set of polynomials with nonnegative coefficients.",
+      "definitions": "Section 3 defines elementary symmetric values by summing over strictly increasing choices of indices, with degree zero equal to one. Section 5 defines polynomial order by the nonnegativity of each coefficient of the greater polynomial minus the lesser one.",
+      "hypotheses": "The input ranges over real polynomials and the three positive integer indices occur in increasing weak order. The strong input comparison is required at every allowed pair and every coefficient, including the predecessor at index zero.",
+      "reviewer": "site-review-OLtCKJr693MZ8sHgEMwzQ9Yk4rNNwXRprfJ8BezOHmc",
+      "scope": "The source scope is the elementary assertion under the explicit polynomial premise on page 15. The complete homogeneous assertion and the question on adjacent coefficient log-concavity have independent locations in the article.",
+      "source_statement": "René Gy states the elementary and complete homogeneous assertions separately in Conjecture 5.1 on printed page 15 of the published journal version. This target is the first assertion."
+    },
+    "dependencies": "The target imports Mathlib for real polynomials, finite indexing, elementary symmetric polynomials, evaluation, and coefficients. Its statement stands on the published definitions and uses no external settlement declaration.",
+    "domains": "The sequence takes values in real univariate polynomials. Naturals represent the guarded nonnegative indices and coefficient degrees. The finite type has exactly the size specified by each source prefix.",
+    "nonvacuity": "The constant sequence with every entry the polynomial one meets every input comparison, and the triple with all indices equal to one is admissible.",
+    "preparer": "site-publication-3641297270c53a9fbe8b04452ea35f20f8d0f968",
+    "reviewer": "site-review-OLtCKJr693MZ8sHgEMwzQ9Yk4rNNwXRprfJ8BezOHmc",
+    "source_sha256": "2ee7557d6fa3cc44b5df952504bb025992507f7e7ff67e550fb6fb820243f9df",
+    "target_digest": "5b777914c11164af486bcae828b9ce38d3a525fe5bb462ee2550af17a78d47f0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "René Gy"
+    ],
+    "locator": "Section 5, printed page 15, first assertion of Conjecture 5.1, with the coefficientwise order defined in the preceding paragraph.",
+    "path": "README.md",
+    "prior_credit": "René Gy formulated the elementary symmetric polynomial assertion as the first part of Conjecture 5.1.",
+    "revision": "3641297270c53a9fbe8b04452ea35f20f8d0f968",
+    "sha256": "2ee7557d6fa3cc44b5df952504bb025992507f7e7ff67e550fb6fb820243f9df"
+  },
+  "source_digest": "2ee7557d6fa3cc44b5df952504bb025992507f7e7ff67e550fb6fb820243f9df",
+  "sources": {
+    "README.md": {
+      "sha256": "2ee7557d6fa3cc44b5df952504bb025992507f7e7ff67e550fb6fb820243f9df"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let elementary (x : ℕ → Polynomial ℝ) (m d : ℕ) : Polynomial ℝ :=\n    MvPolynomial.eval (fun i : Fin m => x (i.val + 1))\n      (MvPolynomial.esymm (Fin m) (Polynomial ℝ) d)\n  ∀ x : ℕ → Polynomial ℝ,\n    (∀ i r : ℕ, i ≤ r → ∀ k : ℕ,\n      0 ≤ (x (i + 1) * x r - x i * x (r + 1)).coeff k) →\n    ∀ n p j : ℕ, 1 ≤ j → j ≤ p → p ≤ n →\n      let difference : Polynomial ℝ :=\n        elementary x n (n - p) * elementary x p (p - j) *\n          elementary x (n - 1) (n - j) -\n        elementary x (n - 1) (n - p) * elementary x (p - 1) (p - j) *\n          elementary x n (n - j)\n      ∀ k : ℕ, 0 ≤ difference.coeff k\n",
+    "state": "preparing",
+    "target_digest": "5b777914c11164af486bcae828b9ce38d3a525fe5bb462ee2550af17a78d47f0"
+  },
+  "target_id": "proposition"
+}
